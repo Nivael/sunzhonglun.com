@@ -54,6 +54,10 @@ npm test          单元测试（vitest，覆盖 src/lib/posts.ts）
   - 首页文章标题 hover 下划线从左向右生长动效
   - 页面加载淡入、主题切换按钮 hover 旋转
 - 中文排版优先：引用块左侧竖线、分隔线短居中、图片圆角居中
+- v1.4 杂志化（首页/分类页，文章页不涉及）：报刊式 masthead（细线夹注元信息行 + 大字 hero + 粗细双线）；
+  最新一篇通栏 feature；两栏网格（≥1360px 三栏，≤820px 单栏）。封面 = 正文首图
+  （`firstImage`，构建时推导，不加 frontmatter 字段），无图文章以 quote 排版块（.card-plate）代位；
+  标题 hover 下划线生长、滚动渐现等微交互沿用
 
 ## 关键实现细节
 
@@ -89,6 +93,12 @@ npm test          单元测试（vitest，覆盖 src/lib/posts.ts）
   首页列表双行展示。PR #2 已由用户审阅合并。
 
 > 约定：每完成一次迭代，在此追加一条（日期 + 做了什么 + 关键决策），并同步更新上方相关章节。
+
+- **2026-07-21 v1.4 杂志化改版（进行中，待用户验收）**：用户从四个候选参考中选定
+  Gritty Culture Blog（杂志网格）+ Miranda（报刊编辑排版）混合方向，PRD 新增 §7.5。
+  首页/分类页改为 masthead + 通栏 feature + 网格混排（52 篇图卡 + 24 篇字卡），
+  `firstImage` 从正文推导封面（vitest 覆盖），文章阅读页零改动，未新增依赖。
+  落选参考留作灵感：Stripe Press 3D 书架 → 未来精选区；Nature Visual Essay → 未来图片特稿单页。
 
 - **2026-07-12 迁移到 Astro 5**：替换原零依赖 Python 静态生成器。内容层用 content collections
   （glob loader 直读 `content/`，markdown 与 frontmatter 未动）；样式/交互脚本原样进 `public/assets/`；
