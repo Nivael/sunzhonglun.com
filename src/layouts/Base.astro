@@ -59,5 +59,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </Fragment>
 )}
 <script src="../scripts/main.js"></script>
+{/* 来访量统计：Vercount（不蒜子兼容），页脚 span 由它填充 */}
+<script defer is:inline src="https://events.vercount.one/js"></script>
 </body>
 </html>

@@ -58,6 +58,10 @@ npm test          单元测试（vitest，覆盖 src/lib/posts.ts）
   最新一篇通栏 feature；两栏网格（≥1360px 三栏，≤820px 单栏）。封面 = 正文首图
   （`firstImage`，构建时推导，不加 frontmatter 字段），无图文章以 quote 排版块（.card-plate）代位；
   标题 hover 下划线生长、滚动渐现等微交互沿用
+- v1.4 二轮（Miranda 反馈）：feature 升级为通栏题图（21/9，≤820px 4/3，最新一篇首图自动轮换）；
+  题图滚动视差（main.js rAF，位移 = 图高 12%，reduced-motion 不启用）；
+  封面/字卡 clip-path 滚动显影（随 .reveal 触发）；页脚 Vercount 来访量
+  （唯一第三方脚本，defer；手机桌面两端可见，惯性平滑滚动经评估落选）
 
 ## 关键实现细节
 
@@ -94,11 +98,13 @@ npm test          单元测试（vitest，覆盖 src/lib/posts.ts）
 
 > 约定：每完成一次迭代，在此追加一条（日期 + 做了什么 + 关键决策），并同步更新上方相关章节。
 
-- **2026-07-21 v1.4 杂志化改版（进行中，待用户验收）**：用户从四个候选参考中选定
+- **2026-07-21 v1.4 杂志化改版（一轮已验收，二轮待验收）**：用户从四个候选参考中选定
   Gritty Culture Blog（杂志网格）+ Miranda（报刊编辑排版）混合方向，PRD 新增 §7.5。
   首页/分类页改为 masthead + 通栏 feature + 网格混排（52 篇图卡 + 24 篇字卡），
   `firstImage` 从正文推导封面（vitest 覆盖），文章阅读页零改动，未新增依赖。
   落选参考留作灵感：Stripe Press 3D 书架 → 未来精选区；Nature Visual Essay → 未来图片特稿单页。
+  一轮截图验收通过后按用户反馈追加二轮：通栏题图 + 视差 + 封面显影 + 页脚 Vercount 来访量
+  （详见上方设计规范与 PRD §7.5.2）。
 
 - **2026-07-12 迁移到 Astro 5**：替换原零依赖 Python 静态生成器。内容层用 content collections
   （glob loader 直读 `content/`，markdown 与 frontmatter 未动）；样式/交互脚本原样进 `public/assets/`；

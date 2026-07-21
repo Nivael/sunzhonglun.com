@@ -2,4 +2,7 @@
 import site from '../../site.json';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">© {year} {site.title} · <a href="/feed.xml">RSS</a></footer>
+<footer class="site-footer">
+  <span>© {year} {site.title} · <a href="/feed.xml">RSS</a></span>
+  <span class="visits">来访 <span id="vercount_value_site_pv">–</span> 次 · 访客 <span id="vercount_value_site_uv">–</span> 人</span>
+</footer>

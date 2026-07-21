@@ -17,7 +17,7 @@ const headImg = head ? firstImage(head.body ?? '') : null;
 {head && (
   <a class="feature-card reveal" href={`/posts/${postSlug(head)}/`}>
     {headImg && (
-      <figure class="card-media feature-media">
+      <figure class="feature-media" data-parallax>
         <img src={headImg} alt="" decoding="async" />
       </figure>
     )}
@@ -26,8 +26,10 @@ const headImg = head ? firstImage(head.body ?? '') : null;
         <span class="cat">{categoryOf(head)}</span> · {dateISO(head.data.date)} · 约 {readingMinutes(head.body ?? '')} 分钟 · 最新
       </div>
       <h2 class="card-title">{head.data.title}</h2>
-      {head.data.quote && <p class="post-quote">「{head.data.quote}」</p>}
-      <p class="post-excerpt">{excerptOf(head)}</p>
+      <div class="feature-aside">
+        {head.data.quote && <p class="post-quote">「{head.data.quote}」</p>}
+        <p class="post-excerpt">{excerptOf(head)}</p>
+      </div>
     </div>
   </a>
 )}
